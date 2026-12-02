@@ -30,7 +30,6 @@ body {
     display: flex;
 }
 
-/* Skeleton Styles */
 .skeleton-wrapper {
     display: flex;
     width: 100%;
@@ -53,7 +52,6 @@ body {
 
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
-/* Login View Styles */
 .app-wrapper {
     display: flex;
     width: 100%;
@@ -251,7 +249,6 @@ input:focus {
     text-decoration: none;
 }
 
-/* Dashboard Layout (Pages 2 & 3) */
 .dashboard-layout {
     display: flex;
     width: 100%;
@@ -455,7 +452,6 @@ input:focus {
     margin-top: 2px;
 }
 
-/* Status Indicators */
 .status-badge-cell {
     display: inline-flex;
     align-items: center;
@@ -475,7 +471,6 @@ input:focus {
 .dot.yellow { background-color: #eab308; }
 .dot.green { background-color: #22c55e; }
 
-/* Action Button */
 .view-btn {
     background: #eff6ff;
     color: #1d4ed8;
@@ -506,7 +501,6 @@ input:focus {
     gap: 8px;
 }
 
-/* Detail View Styles (Page 3) */
 .back-link-row {
     display: flex;
     justify-content: space-between;

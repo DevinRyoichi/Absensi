@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const errorMessage = document.getElementById("error-message");
     const userDisplay = document.getElementById("user-display");
 
-    // Dummy classes data from Page 2 & 3
     const classesData = [
         {
             id: 1,
@@ -27,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
             time: "09:00–10:30",
             location: "Room B-204  •  Main campus",
             attendedCount: "12 / 14 attended",
-            status: "Not marked" // Not marked, Absent, Present
+            status: "Not marked" 
         },
         {
             id: 2,
@@ -113,20 +112,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentClassId = null;
 
-    // Simulate skeleton loading on startup (1.5 seconds)
     setTimeout(() => {
         skeletonWrapper.classList.add("hidden");
         loginView.classList.remove("hidden");
     }, 1500);
 
-    // Password Toggle
     togglePassword.addEventListener("click", () => {
         const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
         passwordInput.setAttribute("type", type);
         togglePassword.textContent = type === "password" ? "Show" : "Hide";
     });
 
-    // Login Form Submit
     loginForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const username = usernameInput.value.trim();
@@ -144,7 +140,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Render Classes Table
     function renderClassesTable() {
         const tbody = document.getElementById("classes-tbody");
         tbody.innerHTML = "";
@@ -152,7 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
         classesData.forEach((cls) => {
             const tr = document.createElement("tr");
 
-            // Status configuration
             let dotClass = "red";
             let statusText = cls.status;
             if (cls.status === "Present") dotClass = "green";
@@ -181,7 +175,6 @@ document.addEventListener("DOMContentLoaded", () => {
             tbody.appendChild(tr);
         });
 
-        // Attach event listeners to view buttons
         document.querySelectorAll(".view-btn").forEach(btn => {
             btn.addEventListener("click", (e) => {
                 const id = parseInt(e.target.getAttribute("data-id"));
@@ -190,7 +183,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Open Class Detail Page
     function openClassDetail(id) {
         currentClassId = id;
         const cls = classesData.find(c => c.id === id);
@@ -226,8 +218,6 @@ document.addEventListener("DOMContentLoaded", () => {
             pill.classList.add("red");
             pill.textContent = "● Not marked";
         }
-
-        // Update active class on buttons
         document.querySelectorAll(".att-btn").forEach(btn => {
             const btnStatus = btn.getAttribute("data-status");
             if (btnStatus === status) {
@@ -238,7 +228,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Attendance button clicks
     document.querySelectorAll(".att-btn").forEach(btn => {
         btn.addEventListener("click", (e) => {
             const newStatus = e.target.getAttribute("data-status");
@@ -250,7 +239,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Navigation Back Handlers
     const goBackToDashboard = (e) => {
         e.preventDefault();
         detailView.classList.add("hidden");
@@ -262,7 +250,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("back-breadcrumb").addEventListener("click", goBackToDashboard);
     document.getElementById("back-to-classes-sidebar").addEventListener("click", goBackToDashboard);
 
-    // Logout Handlers
     const logoutHandler = (e) => {
         e.preventDefault();
         dashboardView.classList.add("hidden");
