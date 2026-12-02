@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi - Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Skeleton Loader State -->
+        <div id="skeleton-wrapper" class="skeleton-wrapper">
+            <div class="skeleton-left">
+                <div class="skeleton title-skel-lg"></div>
+                <div class="skeleton text-skel-md"></div>
+            </div>
+            <div class="skeleton-right">
+                <div class="skeleton title-skel-sm"></div>
+                <div class="skeleton input-skel"></div>
+                <div class="skeleton input-skel"></div>
+                <div class="skeleton btn-skel"></div>
+            </div>
+        </div>
+
+        <!-- VIEW 1: LOGIN PAGE (Page 1) -->
+        <div id="login-view" class="view hidden">
+            <div class="app-wrapper">
+                <div class="brand-panel">
+                    <div class="brand-logo">absensi.</div>
+                    <div class="brand-hero">
+                        <h1>A little presence.<br>A lot of progress.</h1>
+                        <p>Your classes, your attendance, all in one place. Show up for what comes next.</p>
+                    </div>
+                    <div class="brand-footer">
+                        <p>A simpler way to stay connected to your classes.</p>
+                    </div>
+                </div>
+                <div class="form-panel">
+                    <div class="form-content">
+                        <span class="portal-tag">STUDENT PORTAL</span>
+                        <h2>Welcome back</h2>
+                        <p class="form-subtitle">Sign in to see your classes and mark your attendance.</p>
+
+                        <div id="error-message" class="error-message hidden">Invalid username or password!</div>
+
+                        <form id="login-form">
+                            <div class="input-group">
+                                <label for="username">Student email or Username</label>
+                                <input type="text" id="username" name="username" placeholder="Enter your username or email" required>
+                            </div>
+                            <div class="input-group">
+                                <div class="label-row">
+                                    <label for="password">Password</label>
+                                    <a href="#" class="forgot-link">Forgot password?</a>
+                                </div>
+                                <div class="password-wrapper">
+                                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                                    <button type="button" id="toggle-password" class="toggle-pass-btn">Show</button>
+                                </div>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="remember">
+                                    Remember me for 30 days
+                                </label>
+                            </div>
+
+                            <button type="submit" id="login-btn" class="btn-primary">
+                                <span class="btn-text">Sign in</span>
+                                <span class="spinner hidden"></span>
+                            </button>
+                        </form>
+
+                        <div class="demo-notice">
+                            <small>💡 Demo credentials: Username: <b>Ryoichi</b> | Password: <b>default123</b></small>
+                        </div>
+
+                        <div class="panel-footer">
+                            <span>© 2026 Absensi</span>
+                            <div class="footer-links">
+                                <a href="#">Privacy policy</a>
+                                <span>·</span>
+                                <a href="#">Terms of use</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: DASHBOARD / MY CLASSES (Page 2) -->
+        <div id="dashboard-view" class="view hidden">
+            <div class="dashboard-layout">
+                <aside class="sidebar">
+                    <div class="sidebar-logo">absensi.</div>
+                    <div class="sidebar-section">
+                        <span class="sidebar-label">STUDENT WORKSPACE</span>
+                        <a href="#" class="sidebar-item active">My classes</a>
+                    </div>
+                    <div class="sidebar-footer">
+                        <span class="academic-year">Academic year 2026/27</span>
+                        <a href="#" id="logout-btn" class="sign-out-link">Sign out</a>
+                    </div>
+                </aside>
+
+                <main class="main-content">
+                    <header class="top-header">
+                        <div class="breadcrumbs">Workspace / <span>My classes</span></div>
+                        <div class="user-account">
+                            <span class="account-tag">STUDENT ACCOUNT</span>
+                            <span class="account-name" id="user-display">Ryoichi</span>
+                        </div>
+                    </header>
+
+                    <div class="content-body">
+                        <div class="content-header-row">
+                            <div>
+                                <h2>My classes</h2>
+                                <p class="content-subtitle">Choose a class to mark your attendance.</p>
+                            </div>
+                            <span class="classes-count">6 classes</span>
+                        </div>
+
+                        <div class="table-card">
+                            <table class="classes-table">
+                                <thead>
+                                    <tr>
+                                        <th>Class</th>
+                                        <th>Latest session</th>
+                                        <th>Status</th>
+                                        <th style="text-align: right;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="classes-tbody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="status-legend-footer">
+                            <div class="legend-item"><span class="dot red"></span> Not marked</div>
+                            <div class="legend-item"><span class="dot yellow"></span> Absent</div>
+                            <div class="legend-item"><span class="dot green"></span> Present</div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- VIEW 3: CLASS DETAIL PAGE (Page 3) -->
+        <div id="detail-view" class="view hidden">
+            <div class="dashboard-layout">
+                <aside class="sidebar">
+                    <div class="sidebar-logo">absensi.</div>
+                    <div class="sidebar-section">
+                        <span class="sidebar-label">STUDENT WORKSPACE</span>
+                        <a href="#" class="sidebar-item active" id="back-to-classes-sidebar">My classes</a>
+                    </div>
+                    <div class="sidebar-footer">
+                        <span class="academic-year">Academic year 2026/27</span>
+                        <a href="#" id="logout-btn-2" class="sign-out-link">Sign out</a>
+                    </div>
+                </aside>
+
+                <main class="main-content">
+                    <header class="top-header">
+                        <div class="breadcrumbs"><a href="#" id="back-breadcrumb">My classes</a> / <span id="detail-breadcrumb-title">Web Development</span></div>
+                        <div class="user-account">
+                            <span class="account-tag">STUDENT ACCOUNT</span>
+                            <span class="account-name">Ryoichi</span>
+                        </div>
+                    </header>
+
+                    <div class="content-body">
+                        <div class="back-link-row">
+                            <a href="#" id="back-btn" class="back-link">← All classes</a>
+                            <span class="badge-credits" id="detail-badge">Undergraduate · 3 credits</span>
+                        </div>
+
+                        <div class="class-detail-header">
+                            <h1 id="detail-title">Web Development</h1>
+                            <p class="class-meta" id="detail-meta">CS 201  •  Dr. Sarah Wilson  •  Fall semester 2026</p>
+                        </div>
+
+                        <div class="detail-grid">
+                            <div class="session-card">
+                                <div class="session-card-top">
+                                    <span class="session-tag">TODAY'S SESSION</span>
+                                    <span id="session-status-pill" class="status-pill red">● Not marked</span>
+                                </div>
+                                <h3 id="session-title">Responsive layouts & CSS</h3>
+                                <p id="session-subtitle" class="session-sub">Session 15  •  Wednesday, 2 December 2026</p>
+                                
+                                <div class="session-info-box">
+                                    <div class="info-row">
+                                        <strong>Time:</strong> <span id="session-time">09:00–10:30</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <strong>Location:</strong> <span id="session-location">Room B-204  •  Main campus</span>
+                                    </div>
+                                </div>
+
+                                <div class="attendance-action-section">
+                                    <label>Are you attending this class?</label>
+                                    <div class="attendance-btn-group">
+                                        <button class="att-btn attend" data-status="Present">Attend</button>
+                                        <button class="att-btn absent" data-status="Absent">Absent</button>
+                                        <button class="att-btn not-marked active" data-status="Not marked">Not marked</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="legend-card">
+                                <h3>Every status, explained</h3>
+                                <ul class="legend-list">
+                                    <li>
+                                        <span class="dot red"></span>
+                                        <div>
+                                            <strong>Not marked</strong>
+                                            <p>You haven't made a selection yet.</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="dot yellow"></span>
+                                        <div>
+                                            <strong>Absent</strong>
+                                            <p>You selected that you can't attend.</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="dot green"></span>
+                                        <div>
+                                            <strong>Present</strong>
+                                            <p>You selected Attend for this session.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <p class="legend-footer-note">Choose a status. Not marked clears your choice.</p>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
